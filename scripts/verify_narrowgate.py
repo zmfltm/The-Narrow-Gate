@@ -220,6 +220,8 @@ def check_browser(fail, shots: Path | None) -> None:
                     else None,
                 )
 
+                nav_baseline = None
+
                 for key, route, _ in PAGES:
                     errors.clear()
                     bad_responses.clear()
@@ -234,6 +236,31 @@ def check_browser(fail, shots: Path | None) -> None:
                     over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                     if over > 0:
                         fail(f"{key}@{tag}: horizontal overflow {over}px")
+
+                    nav_geom = page.evaluate(
+                        """() => {
+                            const rect = sel => {
+                                const el = document.querySelector(sel);
+                                if (!el) return null;
+                                const b = el.getBoundingClientRect();
+                                return [Math.round(b.x * 2) / 2, Math.round(b.y * 2) / 2, Math.round(b.width * 2) / 2, Math.round(b.height * 2) / 2];
+                            };
+                            return {
+                                topbar: rect('.topbar'),
+                                brand: rect('.brand'),
+                                nav: rect('.site-nav'),
+                                tools: rect('.topbar-tools'),
+                                links: Array.from(document.querySelectorAll('.site-nav-list a')).map(a => {
+                                    const b = a.getBoundingClientRect();
+                                    return [a.textContent.trim(), Math.round(b.x * 2) / 2, Math.round(b.y * 2) / 2, Math.round(b.width * 2) / 2];
+                                }),
+                            };
+                        }"""
+                    )
+                    if nav_baseline is None:
+                        nav_baseline = (key, nav_geom)
+                    elif nav_geom != nav_baseline[1]:
+                        fail(f"{key}@{tag}: header/nav geometry drifted from {nav_baseline[0]}: {nav_geom} != {nav_baseline[1]}")
 
                     broken_imgs = page.evaluate(
                         """() => Array.from(document.querySelectorAll('img')).filter(

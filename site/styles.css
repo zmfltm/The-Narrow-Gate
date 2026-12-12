@@ -142,7 +142,7 @@ button {
 }
 
 .site-header--overlay .topbar {
-  border-bottom: 0;
+  border-bottom-color: transparent;
 }
 
 .site-header--overlay .brand,
@@ -216,7 +216,6 @@ button {
 
 .site-nav-list a[aria-current="page"] {
   color: var(--ink-accent);
-  font-weight: 500;
 }
 
 .nav-sep {
@@ -230,17 +229,17 @@ button {
   background: var(--hairline-hero);
 }
 
-/* Homepage: calm centered nav on wide screens, brand left and tools right. */
+/* Calm centered nav on wide screens across every page, brand left and tools right. */
 @media (min-width: 1080px) {
-  .page-home .topbar {
+  .topbar {
     position: relative;
   }
 
-  .page-home .topbar-right {
+  .topbar-right {
     position: static;
   }
 
-  .page-home .site-nav {
+  .site-nav {
     position: absolute;
     top: 50%;
     left: 0;
