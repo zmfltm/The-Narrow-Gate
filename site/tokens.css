@@ -101,6 +101,7 @@
   --bg-play-disc: rgba(10, 10, 10, 0.74);
   --bg-play-disc-hover: rgba(208, 174, 125, 0.96);
   --border-play-disc: rgba(255, 255, 255, 0.42);
+  --bg-lightbox-backdrop: rgba(6, 6, 8, 0.92);
 
   --ink-primary: #f3ede4;
   --ink-nav: #d8d8dc;
@@ -285,6 +286,7 @@
   --bg-surface-hover: #ddd0b4;
   --bg-nav-drawer: #efe5d1;
   --bg-book-cover: #faf4e8;
+  --bg-lightbox-backdrop: rgba(24, 20, 16, 0.86);
   --ink-primary: #211910;
   --ink-nav: #352a1e;
   --ink-secondary: #473a2b;
