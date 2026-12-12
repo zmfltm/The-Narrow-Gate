@@ -1,6 +1,7 @@
-// Homepage latest-sermon video stage: swaps thumbnail into youtube-nocookie.com embed on click.
+// Homepage latest-sermon video stage.
 (function () {
   "use strict";
+
   var still = document.getElementById("latestStill");
   var thumbBtn = document.getElementById("latestThumbBtn");
   var playBtn = document.getElementById("latestPlay");
