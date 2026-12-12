@@ -89,58 +89,57 @@
 :root {
   color-scheme: dark;
 
-  /* ---------- Palette (Obsidian, Warm Cream, Muted Stone, Sole Gold Accent) ---------- */
+  /* ---------- Palette (True Neutral Dark, Warm Ivory Type, Sole Gold Accent) ---------- */
   --bg-ground: #0a0a0a;
   --bg-hero: #000000;
   --bg-nav-drawer: #0a0a0a;
-  --bg-band: #110f0d;
-  --bg-surface: #161310;
-  --bg-surface-hover: #1d1915;
+  --bg-band: #101012;
+  --bg-surface: #161618;
+  --bg-surface-hover: #222226;
   --bg-book-cover: #f1e9da;
-  --bg-play-chip: rgba(10, 10, 10, 0.8);
-  --bg-play-disc: rgba(10, 10, 10, 0.72);
-  --bg-play-disc-hover: rgba(199, 164, 117, 0.96);
-  --border-play-disc: rgba(243, 237, 228, 0.45);
+  --bg-play-chip: rgba(10, 10, 10, 0.82);
+  --bg-play-disc: rgba(10, 10, 10, 0.74);
+  --bg-play-disc-hover: rgba(208, 174, 125, 0.96);
+  --border-play-disc: rgba(255, 255, 255, 0.42);
 
   --ink-primary: #f3ede4;
-  --ink-nav: #e2dad0;
-  --ink-secondary: #c8bdb0;
-  --ink-muted: #9a8f82;
-  --ink-faint: rgba(189, 177, 162, 0.72);
+  --ink-nav: #d8d8dc;
+  --ink-secondary: #b4b4ba;
+  --ink-muted: #8a8a92;
+  --ink-faint: rgba(212, 212, 218, 0.66);
   --ink-accent: #d0ae7d;
   --ink-on-accent: #0a0a0a;
   --ink-hero-primary: #f3ede4;
-  --ink-hero-nav: #eae3da;
-  --ink-hero-secondary: #c8bdb0;
-  --ink-hero-muted: rgba(243, 237, 228, 0.82);
+  --ink-hero-nav: #e2e2e6;
+  --ink-hero-secondary: #b8b8be;
+  --ink-hero-muted: rgba(236, 236, 240, 0.78);
   --ink-hero-accent: #d0ae7d;
-  --hairline-hero: rgba(243, 237, 228, 0.3);
+  --hairline-hero: rgba(255, 255, 255, 0.22);
 
   /* ---------- Homepage stipple hero (canvas palette, read by /hero-stipple.js) ---------- */
-  --hero-stipple-sky: #2a241e;
-  --hero-stipple-shadow: #5c4c3c;
-  --hero-stipple-mid: #8c7a65;
-  --hero-stipple-stone: #b8a892;
+  --hero-stipple-sky: #1c1c20;
+  --hero-stipple-shadow: #424248;
+  --hero-stipple-mid: #74747c;
+  --hero-stipple-stone: #a6a6ae;
   --hero-stipple-gold: #d0ae7d;
   --hero-stipple-cream: #f3ede4;
-  --hero-gate-glow: rgba(208, 174, 125, 0.34);
-  --hero-gate-glow-soft: rgba(208, 174, 125, 0.1);
+  --hero-gate-glow: rgba(208, 174, 125, 0.3);
+  --hero-gate-glow-soft: rgba(208, 174, 125, 0.08);
   --hero-gate-glow-fade: rgba(208, 174, 125, 0);
   --bg-hero-cta: #f3ede4;
   --bg-hero-cta-hover: #ffffff;
   --ink-hero-cta: #0a0a0a;
-  --border-hero-cta: rgba(243, 237, 228, 0.22);
-  --bg-hero-cta-quiet: rgba(243, 237, 228, 0.06);
-  --bg-hero-cta-quiet-hover: rgba(243, 237, 228, 0.12);
+  --bg-hero-cta-quiet: transparent;
+  --bg-hero-cta-quiet-hover: rgba(255, 255, 255, 0.06);
   --scrim-hero-canvas-bottom: linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, #0a0a0a 100%);
   --ink-book-cover: #1e1812;
   --ink-book-author: rgba(30, 24, 18, 0.76);
   --ink-selection-bg: rgba(208, 174, 125, 0.28);
 
-  /* ---------- Hairlines & Scrims (8-12% warm white) ---------- */
-  --hairline: rgba(243, 237, 228, 0.11);
-  --hairline-strong: rgba(243, 237, 228, 0.26);
-  --hairline-accent: rgba(208, 174, 125, 0.48);
+  /* ---------- Hairlines & Scrims (Neutral White Alpha) ---------- */
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --hairline-accent: rgba(208, 174, 125, 0.46);
   --border-book-cover: rgba(30, 24, 18, 0.18);
 
   --scrim-hero-desktop:
@@ -248,23 +247,23 @@
   --z-progress: 60;
   --z-popover: 70;
 
-  /* ---------- Bible Archive Reader Tokens (Unified Dark Default) ---------- */
+  /* ---------- Bible Archive Reader Tokens (True Neutral Dark Default) ---------- */
   --cbc-bg: #0a0a0a;
-  --cbc-surface: #13110f;
-  --cbc-leaf: #110f0d;
+  --cbc-surface: #18181b;
+  --cbc-leaf: #111113;
   --cbc-ink: #f3ede4;
-  --cbc-muted: #c8bdb0;
-  --cbc-faint: rgba(198, 186, 172, 0.78);
+  --cbc-muted: #b4b4ba;
+  --cbc-faint: rgba(212, 212, 218, 0.72);
   --cbc-accent: #d0ae7d;
   --cbc-accent-soft: rgba(208, 174, 125, 0.14);
-  --cbc-accent-border: rgba(208, 174, 125, 0.48);
-  --cbc-rule: rgba(243, 237, 228, 0.11);
-  --cbc-rule-strong: rgba(243, 237, 228, 0.26);
-  --cbc-control-border: rgba(243, 237, 228, 0.38);
+  --cbc-accent-border: rgba(208, 174, 125, 0.46);
+  --cbc-rule: rgba(255, 255, 255, 0.08);
+  --cbc-rule-strong: rgba(255, 255, 255, 0.16);
+  --cbc-control-border: rgba(255, 255, 255, 0.28);
   --cbc-bar-bg: #0a0a0a;
   --cbc-foot-bg: #0a0a0a;
-  --cbc-selection: rgba(199, 164, 117, 0.28);
-  --cbc-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.75);
+  --cbc-selection: rgba(208, 174, 125, 0.28);
+  --cbc-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.88);
   --cbc-print-bg: #ffffff;
   --cbc-print-ink: #000000;
   --cbc-print-muted: #444444;
