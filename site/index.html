@@ -20,7 +20,7 @@
   <meta name="twitter:site" content="@riggnaros">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <script>try{var d=document.documentElement,p=JSON.parse(localStorage.getItem("cbc-reader")||"{}")||{};if(p.theme==="parchment")d.setAttribute("data-theme","parchment");if(p.font)d.setAttribute("data-font",p.font);if(p.size>=0&&p.size<=4)d.setAttribute("data-size",String(p.size));if(p.width)d.setAttribute("data-width",p.width);}catch(e){}</script>
+  <script>try{var d=document.documentElement,p=JSON.parse(localStorage.getItem("cbc-reader")||"{}")||{};if(p.theme==="parchment")d.setAttribute("data-theme","parchment");if(p.font)d.setAttribute("data-font",p.font);if(p.size>=0&&p.size<=4)d.setAttribute("data-size",String(p.size));if(p.width)d.setAttribute("data-width",p.width);}catch(e){}try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("hero-intro");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/eb-garamond-400-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400-latin.woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" media="(min-width: 700px)"
@@ -32,7 +32,9 @@
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/styles.css">
   <script src="/nav.js" defer></script>
+  <link rel="preload" as="image" href="/assets/hero-phone-900.jpg">
   <script src="/media.js" defer></script>
+  <script src="/hero-stipple.js" defer></script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -85,15 +87,20 @@
              alt="A lone cloaked traveler walking up a narrow rocky canyon pass toward a flat-topped gate of warm light."
              fetchpriority="high" decoding="async">
       </picture>
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-grain" aria-hidden="true"></div>
 
       <div class="hero-content">
         <div class="hero-block">
-          <h1 id="hero-title" class="hero-title">The Narrow Gate</h1>
-          <blockquote class="hero-verse">
+          <h1 id="hero-title" class="hero-title hero-reveal">The Narrow Gate</h1>
+          <blockquote class="hero-verse hero-reveal">
             <p>&ldquo;Because strait is the gate, and narrow is the way, which leadeth unto life, and few there be that find it.&rdquo;</p>
             <footer><a class="source-link" href="https://www.biblegateway.com/passage/?search=Matthew+7%3A14&amp;version=KJV" target="_blank" rel="noopener"><cite>Matthew 7:14</cite> <span>(KJV)</span><span class="visually-hidden"> (opens in a new tab)</span></a></footer>
           </blockquote>
+          <p class="hero-actions hero-reveal">
+            <a class="hero-cta hero-cta--primary" href="/gospel/">Read the Gospel</a>
+            <a class="hero-cta hero-cta--quiet" href="/bible/">Bible Archive</a>
+          </p>
         </div>
       </div>
     </section>

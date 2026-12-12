@@ -115,6 +115,24 @@
   --ink-hero-muted: rgba(243, 237, 228, 0.82);
   --ink-hero-accent: #d0ae7d;
   --hairline-hero: rgba(243, 237, 228, 0.3);
+
+  /* ---------- Homepage stipple hero (canvas palette, read by /hero-stipple.js) ---------- */
+  --hero-stipple-sky: #2a241e;
+  --hero-stipple-shadow: #5c4c3c;
+  --hero-stipple-mid: #8c7a65;
+  --hero-stipple-stone: #b8a892;
+  --hero-stipple-gold: #d0ae7d;
+  --hero-stipple-cream: #f3ede4;
+  --hero-gate-glow: rgba(208, 174, 125, 0.34);
+  --hero-gate-glow-soft: rgba(208, 174, 125, 0.1);
+  --hero-gate-glow-fade: rgba(208, 174, 125, 0);
+  --bg-hero-cta: #f3ede4;
+  --bg-hero-cta-hover: #ffffff;
+  --ink-hero-cta: #0a0a0a;
+  --border-hero-cta: rgba(243, 237, 228, 0.22);
+  --bg-hero-cta-quiet: rgba(243, 237, 228, 0.06);
+  --bg-hero-cta-quiet-hover: rgba(243, 237, 228, 0.12);
+  --scrim-hero-canvas-bottom: linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, #0a0a0a 100%);
   --ink-book-cover: #1e1812;
   --ink-book-author: rgba(30, 24, 18, 0.76);
   --ink-selection-bg: rgba(208, 174, 125, 0.28);
@@ -168,6 +186,8 @@
   --text-36: clamp(1.625rem, 2.8vw, 2.25rem);
   --text-44: clamp(2rem, 4vw, 2.75rem);
   --text-72: clamp(2.65rem, 5.4vw, 4.5rem);
+  --text-hero: clamp(2.75rem, 6.6vw, 6rem);
+  --text-hero-verse: clamp(1.125rem, 1.7vw, 1.375rem);
 
   --tracking-tight: -0.02em;
   --tracking-snug: -0.01em;
@@ -211,18 +231,15 @@
   /* ---------- Motion & Layering ---------- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-ascent: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-climb: cubic-bezier(0.45, 0, 0.3, 1);
   --duration-fast: 110ms;
   --duration-base: 140ms;
   --duration-reveal: 220ms;
-  --duration-ascent: 1.7s;
-  --duration-hero-title: 760ms;
-  --duration-hero-verse: 680ms;
-  --delay-hero-title: 0.62s;
-  --delay-hero-verse: 0.9s;
   --opacity-hero-art: 0.5;
   --opacity-hero-art-phone: 0.94;
   --opacity-hero-grain: 0.4;
+  --duration-hero-raster-fade: 600ms;
+  --duration-hero-reveal: 720ms;
+  --delay-hero-reveal-step: 140ms;
   --z-overlay: 10;
   --z-bar: 15;
   --z-header: 20;
