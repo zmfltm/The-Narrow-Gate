@@ -68,7 +68,7 @@
   </header>
 
   <main id="main" class="home-main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
       <picture class="hero-media">
         <source media="(max-width: 699px)" type="image/webp"
                 srcset="/assets/hero-phone-450.webp 450w, /assets/hero-phone-720.webp 720w, /assets/hero-phone-900.webp 900w"
@@ -85,8 +85,9 @@
              alt="A lone cloaked traveler walking up a narrow rocky canyon pass toward a flat-topped gate of warm light."
              fetchpriority="high" decoding="async">
       </picture>
+      <div class="hero-grain" aria-hidden="true"></div>
 
-      <div class="hero-content page-reveal">
+      <div class="hero-content">
         <div class="hero-block">
           <h1 id="hero-title" class="hero-title">The Narrow Gate</h1>
           <blockquote class="hero-verse">

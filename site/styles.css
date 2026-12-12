@@ -588,6 +588,55 @@ button {
   background: var(--bg-hero);
 }
 
+/* Camera starts low on the lit path, climbs it to the gate, then steps back
+   into the wide frame as the headline arrives. Translate is applied before
+   scale around the image centre; offsets keep the art covering the viewport. */
+@keyframes hero-camera-desktop {
+  0% {
+    transform: translate3d(-7%, -16%, 0) scale(1.34);
+    opacity: 0.66;
+    animation-timing-function: var(--ease-climb);
+  }
+  52% {
+    transform: translate3d(-7%, -2%, 0) scale(1.16);
+    opacity: 0.6;
+    animation-timing-function: var(--ease-ascent);
+  }
+  100% {
+    transform: none;
+    opacity: var(--opacity-hero-art);
+  }
+}
+
+/* Phone: open on the traveler at the foot of the switchback, follow the
+   path up to the lit gate, then settle with the black sky behind the title. */
+@keyframes hero-camera-phone {
+  0% {
+    transform: translate3d(3%, -24%, 0) scale(1.5);
+    opacity: 1;
+    animation-timing-function: var(--ease-climb);
+  }
+  50% {
+    transform: translate3d(1%, -9%, 0) scale(1.22);
+    animation-timing-function: var(--ease-ascent);
+  }
+  100% {
+    transform: none;
+    opacity: var(--opacity-hero-art-phone);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .hero-media {
   position: absolute;
   inset: 0;
@@ -599,7 +648,20 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: 62% 50%;
-  opacity: 0.34;
+  opacity: var(--opacity-hero-art);
+  will-change: transform, opacity;
+  animation: hero-camera-desktop var(--duration-ascent) linear both;
+}
+
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: var(--bg-hero-grain);
+  background-size: 220px 220px;
+  opacity: var(--opacity-hero-grain);
+  mix-blend-mode: overlay;
 }
 
 .hero-media::before {
@@ -640,11 +702,26 @@ button {
   letter-spacing: var(--tracking-tight);
   color: var(--ink-hero-primary);
   text-wrap: balance;
+  animation: hero-rise var(--duration-hero-title) var(--ease-ascent) var(--delay-hero-title) both;
 }
 
 .hero-verse {
   margin: var(--space-6) 0 0;
   padding: 0;
+  animation: hero-rise var(--duration-hero-verse) var(--ease-ascent) var(--delay-hero-verse) both;
+}
+
+.hero[data-intro="settled"] .hero-media img,
+.hero[data-intro="settled"] .hero-title,
+.hero[data-intro="settled"] .hero-verse {
+  animation: none;
+  transform: none;
+  will-change: auto;
+}
+
+.hero[data-intro="settled"] .hero-title,
+.hero[data-intro="settled"] .hero-verse {
+  opacity: 1;
 }
 
 .hero-verse p {
@@ -726,10 +803,17 @@ button {
 
   .hero-media img {
     object-position: 50% 62%;
+    opacity: var(--opacity-hero-art-phone);
+    animation-name: hero-camera-phone;
   }
 
   .hero-media::before {
     background: var(--scrim-hero-phone);
+  }
+
+  .hero-media::after {
+    height: 7vh;
+    background: var(--scrim-hero-bottom-phone);
   }
 
   .hero-content {
@@ -1412,5 +1496,18 @@ button {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+
+  .hero-media img,
+  .hero-title,
+  .hero-verse {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .hero-title,
+  .hero-verse {
+    opacity: 1 !important;
   }
 }

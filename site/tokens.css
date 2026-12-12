@@ -137,12 +137,15 @@
     );
   --scrim-hero-phone: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.88) 0%,
-    rgba(0, 0, 0, 0.64) 46%,
-    rgba(0, 0, 0, 0.42) 72%,
-    #000000 100%
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.72) 30%,
+    rgba(0, 0, 0, 0.18) 44%,
+    rgba(0, 0, 0, 0) 52%,
+    rgba(0, 0, 0, 0) 100%
   );
+  --scrim-hero-bottom-phone: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #0a0a0a 100%);
   --scrim-hero-bottom: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 52%, #0a0a0a 100%);
+  --bg-hero-grain: url("/assets/grain.svg");
 
   --shadow-book: 0 24px 48px -20px rgba(0, 0, 0, 0.8);
 
@@ -207,9 +210,19 @@
 
   /* ---------- Motion & Layering ---------- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ascent: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-climb: cubic-bezier(0.45, 0, 0.3, 1);
   --duration-fast: 110ms;
   --duration-base: 140ms;
   --duration-reveal: 220ms;
+  --duration-ascent: 1.7s;
+  --duration-hero-title: 760ms;
+  --duration-hero-verse: 680ms;
+  --delay-hero-title: 0.62s;
+  --delay-hero-verse: 0.9s;
+  --opacity-hero-art: 0.5;
+  --opacity-hero-art-phone: 0.94;
+  --opacity-hero-grain: 0.4;
   --z-overlay: 10;
   --z-bar: 15;
   --z-header: 20;

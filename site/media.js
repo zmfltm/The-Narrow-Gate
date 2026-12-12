@@ -1,6 +1,32 @@
-// Homepage latest-sermon video stage: swaps thumbnail into youtube-nocookie.com embed on click.
+// Homepage hero ascent skip-controller + latest-sermon video stage.
 (function () {
   "use strict";
+
+  var hero = document.getElementById("hero");
+  if (hero) {
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      hero.setAttribute("data-intro", "settled");
+    } else {
+      hero.setAttribute("data-intro", "playing");
+      var settled = false;
+      var timer = null;
+      var events = ["pointerdown", "wheel", "touchstart", "keydown"];
+      var settle = function () {
+        if (settled) return;
+        settled = true;
+        hero.setAttribute("data-intro", "settled");
+        if (timer) clearTimeout(timer);
+        events.forEach(function (ev) { window.removeEventListener(ev, settle); });
+      };
+      events.forEach(function (ev) {
+        window.addEventListener(ev, settle, { passive: true });
+      });
+      var total = parseFloat(getComputedStyle(hero).getPropertyValue("--duration-ascent")) || 1.7;
+      timer = setTimeout(settle, total * 1000);
+    }
+  }
+
   var still = document.getElementById("latestStill");
   var thumbBtn = document.getElementById("latestThumbBtn");
   var playBtn = document.getElementById("latestPlay");
